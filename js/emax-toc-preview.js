@@ -31,7 +31,7 @@
       ? (page1 <= 88 ? 'nextpages1' : 'nextpages2')
       : (page1 <= 80 ? 'emaxpages1' : 'emaxpages2');
     const file = next
-      ? `261208__${String(page1).padStart(2, '0')}.jpg`
+      ? `261210_NEXT_${String(page1).padStart(2, '0')}.jpg`
       : (page1 === 9 ? '260623_emax9.png' : `260623_emax${page1}.jpg`);
     const path = `${folder}/${file}`;
     return typeof window.assetPath === 'function' ? window.assetPath(path) : `../${path}`;

@@ -5,8 +5,8 @@ export function pageFolder(page1) {
   return page1 <= 88 ? 'nextpages1' : 'nextpages2';
 }
 
-/** @param {number} page1 1-based. Files are 261208__01.jpg … 261208__176.jpg. */
-export const PAGE_STEM = '261208__';
+/** @param {number} page1 1-based. Files are 261210_NEXT_01.jpg … 261210_NEXT_176.jpg. */
+export const PAGE_STEM = '261210_NEXT_';
 
 export function pageFileName(page1) {
   return `${PAGE_STEM}${String(page1).padStart(2, '0')}.jpg`;
