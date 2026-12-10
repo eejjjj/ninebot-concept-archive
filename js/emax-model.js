@@ -871,17 +871,12 @@ const EmaxModel = (() => {
     applyLights(true);
   }
 
-  function modelFilePath() {
-    const raw = SPECIMEN
-      ? (CONFIG_URL[configKey] || MODEL_URL)
-      : (PAINT_URL[bodyPaint] || MODEL_URL);
-    return String(raw).split('?')[0];
-  }
-
   function syncDownloadLink() {
     const link = document.getElementById('model-download');
     if (!link) return;
-    const path = modelFilePath();
+    const path = SPECIMEN
+      ? 'next_download/ninebot_next.stl'
+      : 'emax_download/ninebot_emax.stl';
     const file = path.split('/').pop();
     link.href = ap(path);
     if (file) link.download = file;
