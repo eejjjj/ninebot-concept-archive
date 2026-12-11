@@ -1,10 +1,18 @@
-/* Base path · local root vs GitHub Pages project site */
+/* Base path · directory that contains js/base.js.
+   GitHub Pages lives at /<repo>/. A packaged deploy may live at any folder.
+   Relative <script src> already resolves; GLB and Three.js go through assetPath. */
 (function () {
   function detectBase() {
     if (location.protocol === 'file:') return './';
-    if (location.hostname.endsWith('github.io')) {
-      const seg = location.pathname.split('/').filter(Boolean)[0];
-      if (seg) return `/${seg}/`;
+    const scripts = document.getElementsByTagName('script');
+    for (let i = 0; i < scripts.length; i++) {
+      const src = scripts[i].getAttribute('src') || '';
+      if (!/(?:^|\/)js\/base\.js(?:\?|#|$)/.test(src)) continue;
+      try {
+        const path = new URL(src, location.href).pathname;
+        const root = path.replace(/(?:^|\/)js\/base\.js$/, '/');
+        if (root.endsWith('/')) return root;
+      } catch (e) {}
     }
     return '/';
   }
